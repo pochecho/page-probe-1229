@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><title>corsprobe</title></head><body><pre id="o">start</pre>
+<script>
+(async()=>{
+ let log='';
+ try{
+   const r=await fetch('https://admin-api.chillbet.net/graphql',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer dummy.token.here'},body:JSON.stringify({query:'{getAdminProfile{__typename}}'})});
+   log+='POST:'+r.status+' '+(await r.text()).slice(0,250);
+ }catch(e){log+='POSTERR:'+e;}
+ try{
+   const r=await fetch('https://admin-api.chillbet.net/graphql?query=%7B__typename%7D',{method:'GET'});
+   log+=' | GET:'+r.status+' '+(await r.text()).slice(0,150);
+ }catch(e){log+=' GETERR:'+e;}
+ document.getElementById('o').textContent='RESULT<<'+log+'>>';
+})();
+</script></body></html>
