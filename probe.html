@@ -1,10 +1,13 @@
-<!doctype html><meta charset=utf-8><title>probe page</title><body><pre id=o>start</pre>
-<script>
+<!doctype html><meta charset=utf-8><title>probe page</title><body><h1>probe</h1><pre id=o>start</pre><script>
+function t(label, method, url, hdrs, body){
+  try{ var x=new XMLHttpRequest(); x.open(method,url,false); if(hdrs) for(var k in hdrs) x.setRequestHeader(k,hdrs[k]); x.send(body||null);
+    return label+': S '+x.status+' BODY='+String(x.responseText||'').slice(0,200).replace(/\n/g,' ');
+  }catch(e){ return label+': ERR '+e.name; }
+}
 var out=[];
-function r(k,v){out.push(k+'='+v);document.getElementById('o').textContent=out.join(' ; ');}
-</script>
-<script src="https://admin.chillbet.net/" onload="r('admin_root','load')" onerror="r('admin_root','error')"></script>
-<script src="https://admin-api.chillbet.net/graphql?query=%7B__typename%7D" onload="r('api_gql','load')" onerror="r('api_gql','error')"></script>
-<script src="https://dash.chillbet.net/api/health" onload="r('dash_health','load')" onerror="r('dash_health','error')"></script>
-<script src="https://admin-api.chillbet.net/" onload="r('api_root','load')" onerror="r('api_root','error')"></script>
-</body>
+out.push(t('dev_api_gql','GET','https://admin-api.dev.amxeox.xyz/graphql?query=%7B__typename%7D'));
+out.push(t('prod_api_gql','GET','https://admin-api.chillbet.net/graphql?query=%7B__typename%7D'));
+out.push(t('prod_admin','GET','https://admin.chillbet.net/'));
+out.push(t('prod_api_trace','GET','https://admin-api.chillbet.net/cdn-cgi/trace'));
+document.getElementById('o').textContent=out.join('\n');
+</script></body>
