@@ -1,13 +1,10 @@
 <!doctype html><meta charset=utf-8><title>probe page</title><body><h1>probe</h1><pre id=o>start</pre><script>
-function t(label, method, url, hdrs, body){
-  try{ var x=new XMLHttpRequest(); x.open(method,url,false); x.setRequestHeader('Accept','*/*'); if(hdrs) for(var k in hdrs) x.setRequestHeader(k,hdrs[k]); x.send(body||null);
-    return label+': S '+x.status+' BODY='+String(x.responseText||'').slice(0,300).replace(/\n/g,' ');
-  }catch(e){ return label+': ERR '+e.name+' '+e.message; }
-}
-var out=[];
-out.push(t('api_trace','GET','https://admin-api.chillbet.net/cdn-cgi/trace'));
-out.push(t('dash_trace','GET','https://dash.chillbet.net/cdn-cgi/trace'));
-out.push(t('api_root','GET','https://admin-api.chillbet.net/'));
-out.push(t('gql_get','GET','https://admin-api.chillbet.net/graphql?query=%7B__typename%7D'));
-document.getElementById('o').textContent=out.join('\n\n');
+var ps=[];
+ps.push(fetch('https://admin-api.chillbet.net/graphql?query=%7B__typename%7D',{mode:'no-cors'}).catch(function(e){return 'E'}));
+ps.push(fetch('https://admin.chillbet.net/',{mode:'no-cors'}).catch(function(e){return 'E'}));
+ps.push(fetch('https://dash.chillbet.net/api/health',{mode:'no-cors'}).catch(function(e){return 'E'}));
+ps.push(fetch('https://admin-api.chillbet.net/',{mode:'no-cors'}).catch(function(e){return 'E'}));
+try{var d=new XMLHttpRequest();d.open('GET','https://httpbin.org/delay/3',false);d.send();}catch(e){}
+var out=performance.getEntriesByType('resource').filter(function(e){return e.name.indexOf('chillbet')>=0;}).map(function(e){return e.name.slice(0,75)+' | rs='+e.responseStatus+' | ts='+e.transferSize+' | dur='+Math.round(e.duration);});
+document.getElementById('o').textContent=out.join('\n')||'noentries';
 </script></body>
