@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><title>corsprobe2</title></head><body><pre id="o">start</pre>
+<script>
+var log='';
+function sx(method,url,hdrs,body){
+  var x=new XMLHttpRequest();
+  try{ x.open(method,url,false); }catch(e){ return 'OPENERR:'+e; }
+  for (var k in hdrs){ x.setRequestHeader(k,hdrs[k]); }
+  try{ x.send(body); return 'S'+x.status+' '+String(x.responseText||'').slice(0,250); }
+  catch(e){ return 'ERR:'+e; }
+}
+log+='P1='+sx('POST','https://admin-api.chillbet.net/graphql',{'Content-Type':'application/json','Authorization':'Bearer dummy.token.here'},JSON.stringify({query:'{getAdminProfile{__typename}}'}));
+log+=' || P2='+sx('GET','https://admin-api.chillbet.net/graphql?query=%7B__typename%7D',{'Authorization':'Bearer dummy'},null);
+log+=' || P3='+sx('GET','https://admin-api.chillbet.net/graphql?query=%7B__typename%7D',{},null);
+document.getElementById('o').textContent='RESULT<<'+log+'>>';
+</script></body></html>
