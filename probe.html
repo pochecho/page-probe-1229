@@ -1,8 +1,8 @@
-<!doctype html><meta charset=utf-8><title>probe page</title><body><h1>probe</h1><pre id=o>start</pre>
-<iframe sandbox="allow-scripts" srcdoc="&lt;script&gt;
-(async()=>{let r='';try{const res=await fetch('https://admin-api.chillbet.net/graphql?query=%7B__typename%7D');r='null-origin S '+res.status+' '+await res.text();}catch(e){r='null-origin ERR '+e.name;}
-parent.postMessage(r,'*');})();
-&lt;/script&gt;"></iframe>
+<!doctype html><meta charset=utf-8><title>probe page</title><body><h1>probe</h1><pre id=o>waiting</pre>
 <script>
 window.addEventListener('message',function(e){document.getElementById('o').textContent=String(e.data);});
+var fr=document.createElement('iframe');
+fr.setAttribute('sandbox','allow-scripts');
+fr.srcdoc="<script>var r='';try{var x=new XMLHttpRequest();x.open('GET','https://admin-api.chillbet.net/graphql?query=%7B__typename%7D',false);x.send();r='null-origin S '+x.status+' '+x.responseText;}catch(e){r='null-origin ERR '+e.name;}parent.postMessage(r,'*');<\/script>";
+document.body.appendChild(fr);
 </script></body>
