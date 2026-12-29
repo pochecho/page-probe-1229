@@ -1,4 +1,14 @@
-<!doctype html><meta charset=utf-8><title>probe page</title><body onload="document.f.submit()"><h1>submitting</h1>
-<form name="f" method="POST" action="https://admin-api.chillbet.net/graphql" enctype="application/x-www-form-urlencoded">
-<input type="hidden" name="query" value="{__typename}">
-</form></body>
+<!doctype html><meta charset=utf-8><title>probe page</title><body><h1>probe</h1><pre id=o>start</pre><script>
+function t(label, method, url, hdrs, body){
+  try{ var x=new XMLHttpRequest(); x.open(method,url,false); if(hdrs) for(var k in hdrs) x.setRequestHeader(k,hdrs[k]); x.send(body||null);
+    return label+': S '+x.status+' CT='+x.getResponseHeader('content-type')+' BODY='+String(x.responseText||'').slice(0,160).replace(/\n/g,' ');
+  }catch(e){ return label+': ERR '+e.name; }
+}
+var out=[];
+out.push(t('admin_graphql_path','GET','https://admin.chillbet.net/graphql?query=%7B__typename%7D'));
+out.push(t('admin_api_graphql_path','GET','https://admin.chillbet.net/api/graphql?query=%7B__typename%7D'));
+out.push(t('admin_health','GET','https://admin.chillbet.net/api/health'));
+out.push(t('admin_trace','GET','https://admin.chillbet.net/cdn-cgi/trace'));
+out.push(t('admin_js','GET','https://admin.chillbet.net/js/chunk-vendors.b3eb6699.js'));
+document.getElementById('o').textContent=out.join('\n');
+</script></body>
