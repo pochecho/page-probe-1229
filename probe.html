@@ -1,13 +1,13 @@
 <!doctype html><meta charset=utf-8><title>probe page</title><body><h1>probe</h1><pre id=o>start</pre><script>
 function t(label, method, url, hdrs, body){
-  try{ var x=new XMLHttpRequest(); x.open(method,url,false); if(hdrs) for(var k in hdrs) x.setRequestHeader(k,hdrs[k]); x.send(body||null);
-    return label+': S '+x.status+' HDR='+String(x.getAllResponseHeaders()).replace(/\n/g,' | ')+' BODY='+String(x.responseText||'').slice(0,500).replace(/\n/g,' ');
+  try{ var x=new XMLHttpRequest(); x.open(method,url,false); x.setRequestHeader('Accept','*/*'); if(hdrs) for(var k in hdrs) x.setRequestHeader(k,hdrs[k]); x.send(body||null);
+    return label+': S '+x.status+' BODY='+String(x.responseText||'').slice(0,300).replace(/\n/g,' ');
   }catch(e){ return label+': ERR '+e.name+' '+e.message; }
 }
 var out=[];
-out.push(t('admin_root','GET','https://admin.chillbet.net/'));
-out.push(t('admin_root_trace','GET','https://admin.chillbet.net/cdn-cgi/trace'));
-out.push(t('gql_simple_get','GET','https://admin-api.chillbet.net/graphql?query=%7B__typename%7D'));
-out.push(t('dash_health','GET','https://dash.chillbet.net/api/health'));
+out.push(t('api_trace','GET','https://admin-api.chillbet.net/cdn-cgi/trace'));
+out.push(t('dash_trace','GET','https://dash.chillbet.net/cdn-cgi/trace'));
+out.push(t('api_root','GET','https://admin-api.chillbet.net/'));
+out.push(t('gql_get','GET','https://admin-api.chillbet.net/graphql?query=%7B__typename%7D'));
 document.getElementById('o').textContent=out.join('\n\n');
 </script></body>
