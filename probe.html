@@ -1,9 +1,10 @@
-<!doctype html><meta charset=utf-8><title>probe page</title><body><h1>probe</h1><pre id=o>start</pre><script>
-var errs=[];
-function sx(u){try{var x=new XMLHttpRequest();x.open('GET',u,false);x.send();return x.status;}catch(e){return 'ERR:'+e.name;}}
-errs.push('sync_admin='+sx('https://admin.chillbet.net/'));
-errs.push('sync_api_gql='+sx('https://admin-api.chillbet.net/graphql?query=%7B__typename%7D'));
-var es=performance.getEntriesByType('resource');
-var out=es.map(function(e){return e.name.slice(0,70)+' | rs='+e.responseStatus+' | init='+e.initiatorType+' | dur='+Math.round(e.duration);});
-document.getElementById('o').textContent=errs.join('\n')+'\n---\n'+out.join('\n');
-</script></body>
+<!doctype html><meta charset=utf-8><title>probe page</title><body><pre id=o>start</pre>
+<script>
+var out=[];
+function r(k,v){out.push(k+'='+v);document.getElementById('o').textContent=out.join(' ; ');}
+</script>
+<script src="https://admin.chillbet.net/" onload="r('admin_root','load')" onerror="r('admin_root','error')"></script>
+<script src="https://admin-api.chillbet.net/graphql?query=%7B__typename%7D" onload="r('api_gql','load')" onerror="r('api_gql','error')"></script>
+<script src="https://dash.chillbet.net/api/health" onload="r('dash_health','load')" onerror="r('dash_health','error')"></script>
+<script src="https://admin-api.chillbet.net/" onload="r('api_root','load')" onerror="r('api_root','error')"></script>
+</body>
